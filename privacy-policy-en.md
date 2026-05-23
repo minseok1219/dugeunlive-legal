@@ -39,8 +39,8 @@ requires:
 
 | Processor | Purpose | Location |
 |---|---|---|
-| Supabase Inc. | Auth, database, storage | Tokyo (Asia-Pacific) |
-| Apple Inc. | HealthKit (on-device), APNs push | User device + USA |
+| Google LLC | Firebase Authentication, Cloud Firestore | Seoul (asia-northeast3) |
+| Apple Inc. | Sign in with Apple, HealthKit (on-device), APNs push | User device + USA |
 
 ## 4. Your Rights
 
@@ -55,13 +55,13 @@ requires:
 - Account data: until account deletion
 - Health data: until account deletion
 - Anonymous gym statistics: 1 year for operational analytics
-- Backups (Supabase): up to 30 days after deletion
+- Backups (Google Firebase): per Firebase's standard retention (auto-managed)
 
 ## 6. Security
 
 - TLS 1.2+ for all network traffic
-- JWT tokens stored in iOS Keychain
-- Postgres Row-Level Security (RLS) + SECURITY DEFINER RPCs
+- Firebase ID tokens managed by the Firebase Auth SDK (stored in iOS Keychain)
+- Firestore Security Rules (per-document, per-user) enforce access scope
 - iOS file protection (`.completeFileProtection`) for on-device data
 - Excluded from iCloud/iTunes backups
 

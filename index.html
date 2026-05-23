@@ -159,7 +159,7 @@
 <h3>1.5 처리 위탁</h3>
 <table>
 <tr><th>수탁자</th><th>위탁 내용</th><th>위치</th></tr>
-<tr><td>Supabase Inc. (USA)</td><td>인증·데이터베이스·파일 저장</td><td>Tokyo</td></tr>
+<tr><td>Google LLC (USA) / Firebase</td><td>인증(Sign in with Apple) · 회원 데이터베이스(Firestore)</td><td>asia-northeast3 (Seoul)</td></tr>
 <tr><td>Apple Inc. (USA)</td><td>HealthKit (기기 내부) · APNs 푸시</td><td>기기 + 미국</td></tr>
 </table>
 
@@ -253,7 +253,7 @@
 <li><strong>의료 진단 대체 아님</strong> — 본 서비스는 운동 강도 모니터링용입니다.
 의학적 진단·치료·예방 목적이 아닙니다. 운동 중 이상 증상 시 즉시 운동을 중단하고
 의료기관을 방문해야 합니다.</li>
-<li>위탁사(Supabase, Apple)의 서비스 중단</li>
+<li>위탁사(Google/Firebase, Apple)의 서비스 중단</li>
 </ul>
 
 <h3>3.4 안전 및 응급상황</h3>
@@ -298,12 +298,12 @@ Personal Information Protection Act (PIPA) and Apple App Store guidelines.</p>
 
 <h3>Data Sharing</h3>
 <p>We do not sell or share your data with third parties for advertising. Your data is
-visible only to coaches of your gym. Service operation uses Supabase (Tokyo) and
-Apple HealthKit (on-device).</p>
+visible only to coaches of your gym. Service operation uses Google Firebase
+(Seoul region, asia-northeast3) and Apple HealthKit (on-device).</p>
 
 <h3>Security</h3>
-<p>TLS 1.2+, JWT in Keychain, Postgres RLS, iOS file protection, no advertising
-identifiers, no analytics SDKs.</p>
+<p>TLS 1.2+, Firebase Auth tokens, Firestore Security Rules with gym-scoped
+permissions, iOS file protection, no advertising identifiers, no analytics SDKs.</p>
 
 <h3>Contact</h3>
 <p><a href="mailto:cfablegy.info@gmail.com">cfablegy.info@gmail.com</a> — Data

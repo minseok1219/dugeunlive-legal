@@ -28,7 +28,7 @@
 
 ### 가. 필수 수집 항목
 
-- **이메일 주소** (계정 인증 — Supabase Auth)
+- **이메일 주소** (계정 인증 — Firebase Authentication, Apple 비공개 릴레이 주소 포함 가능)
 - **이름** (코치 대시보드 / 운동 기록에 표시되는 식별자)
 - **전화번호** (코치-회원 연락, 가입 확인)
 - **소속 짐(체육관) 정보** (multi-tenancy 격리)
@@ -57,7 +57,7 @@
 | 처리 데이터 | 실시간 심박수(BPM), 휴식 심박, 추정 최대 심박, 존별 누적 시간 |
 | 보유 기간 | 회원 탈퇴 시까지 (탈퇴 시 즉시 삭제). 익명 통계는 짐 운영 목적상 1년 보관 |
 | 제공 범위 | 동일 짐의 코치/관리자에 한정. 다른 짐 운영자와 공유하지 않음 |
-| 처리 위탁 | Supabase Inc. (Tokyo 리전) — Apple HealthKit는 회원 본인 기기에만 저장 |
+| 처리 위탁 | Google LLC — Firebase Authentication / Cloud Firestore (asia-northeast3 서울 리전). Apple HealthKit는 회원 본인 기기에만 저장 |
 | 거부 권리 | 동의하지 않을 수 있으나, 동의하지 않을 경우 본 서비스 핵심 기능을 사용할 수 없습니다 |
 
 ## 4. 개인정보 보유 및 이용 기간
@@ -70,9 +70,10 @@
 | 가입 거절 기록 | 6개월 (재가입 안내 목적) | 회원 권익 보호 |
 | 결제 정보 | 해당 없음 | 본 서비스는 결제 처리 안 함 |
 
-회원이 앱 내 **「설정 → 계정 삭제」**를 통해 탈퇴하면, Supabase의 `auth.users` 및
-`profiles` 테이블의 해당 행과 Storage의 아바타 파일이 즉시 삭제됩니다. 익명화된
-세션 통계는 별도 사용자 식별이 불가능한 형태로 유지될 수 있습니다.
+회원이 앱 내 **「설정 → 계정 삭제 안내」**에서 안내된 절차에 따라 운영자
+(`cfablegy.info@gmail.com`)에게 삭제를 요청하면, 영업일 기준 1일 이내에 Firebase
+Authentication의 사용자 계정과 Firestore `profiles/{uid}` 문서가 수동으로 삭제됩니다.
+익명화된 세션 통계는 별도 사용자 식별이 불가능한 형태로 유지될 수 있습니다.
 
 ## 5. 개인정보 제3자 제공
 
@@ -89,8 +90,8 @@
 
 | 수탁자 | 처리 위탁 내용 | 데이터센터 위치 |
 |---|---|---|
-| Supabase Inc. (USA) | 인증·데이터베이스·파일 저장 (PostgreSQL, Auth, Storage) | Asia Pacific (Tokyo) |
-| Apple Inc. (USA) | HealthKit (회원 본인 기기 내부) · APNs 푸시 알림 | 사용자 기기 + 미국 |
+| Google LLC (USA) | 인증·데이터베이스 (Firebase Authentication, Cloud Firestore) | asia-northeast3 (서울) |
+| Apple Inc. (USA) | Sign in with Apple, HealthKit (회원 본인 기기 내부), APNs 푸시 알림 | 사용자 기기 + 미국 |
 
 수탁자는 처리 목적을 벗어난 이용·제3자 제공이 금지되며, 회사는 정기적으로 수탁자의
 개인정보 보호 수준을 점검합니다.
@@ -101,7 +102,7 @@
 
 1. **개인정보 열람 요구** — 앱 내 「설정」 화면에서 본인 정보 즉시 확인
 2. **개인정보 수정 요구** — 앱 내 「설정」 또는 코치에게 요청
-3. **개인정보 삭제 요구 (계정 탈퇴)** — 앱 내 「설정 → 계정 삭제」에서 즉시 처리
+3. **개인정보 삭제 요구 (계정 탈퇴)** — 앱 내 「설정 → 계정 삭제 안내」에서 운영자(`cfablegy.info@gmail.com`)에 요청, 1영업일 이내 처리
 4. **개인정보 처리 정지 요구** — `cfablegy.info@gmail.com`로 이메일 요청
 5. **동의 철회** — 별도 동의(민감정보) 항목 철회 시 서비스 이용 일부 제한
 
@@ -110,11 +111,10 @@
 
 ## 8. 개인정보의 파기
 
-- **파기 시점**: 회원 탈퇴 또는 보유 기간 경과 즉시
+- **파기 시점**: 회원의 삭제 요청 접수 후 1영업일 이내, 또는 보유 기간 경과 즉시
 - **파기 방법**:
-  - 데이터베이스 — Supabase `delete_my_account()` SECURITY DEFINER 함수로 즉시 삭제
-  - 파일(아바타) — Supabase Storage에서 즉시 삭제
-  - 백업 — 위탁사(Supabase) 백업 정책에 따라 최대 30일 내 후속 삭제
+  - 데이터베이스 — 운영자가 Firebase Console에서 Authentication 사용자 + Firestore `profiles/{uid}` 문서를 수동 삭제
+  - 백업 — 위탁사(Google LLC) Firebase 자동 백업 정책에 따라 후속 삭제
 
 ## 9. 개인정보의 안전성 확보 조치
 
@@ -123,8 +123,8 @@
 | 영역 | 조치 |
 |---|---|
 | 관리적 | 개인정보 취급자 최소화, 정기 보안 교육 |
-| 기술적 | TLS 1.2+ 통신 암호화, JWT 토큰 Keychain 저장, Row-Level Security (Postgres RLS), SECURITY DEFINER RPC 신뢰 경계 |
-| 물리적 | Supabase 데이터센터의 ISO 27001 인증 시설 위탁 |
+| 기술적 | TLS 1.2+ 통신 암호화, Firebase ID 토큰을 iOS Keychain에 저장, Firestore Security Rules로 문서·필드 단위 접근 통제 |
+| 물리적 | Google LLC Firebase 데이터센터(서울 리전)의 ISO 27001 인증 시설 위탁 |
 | 앱 내부 | iOS `.completeFileProtection` (기기 잠금 시 파일 암호화), 백업 제외(`isExcludedFromBackup`) |
 
 ## 10. 개인정보 자동 수집 장치 거부

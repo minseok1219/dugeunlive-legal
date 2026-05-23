@@ -27,7 +27,7 @@
 
 ## 처리·관리 위탁
 
-- 데이터베이스: Supabase Inc. (Tokyo 리전, ISO 27001)
+- 인증·데이터베이스: Google LLC (Firebase Authentication / Cloud Firestore, asia-northeast3 서울 리전)
 - 본인 기기 내부: Apple HealthKit (회사가 접근하지 않음, 회원 본인 통제)
 
 ## 공유 범위
